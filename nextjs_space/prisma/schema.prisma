@@ -1,0 +1,54 @@
+generator client {
+    provider = "prisma-client-js"
+    binaryTargets = ["native", "linux-musl-arm64-openssl-3.0.x"]
+    output = "/home/ubuntu/cre_analytics_abacus/nextjs_space/node_modules/.prisma/client"
+}
+
+datasource db {
+    provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
+model Project {
+  id           String    @id @default(cuid())
+  name         String
+  region       String    // "atlanta" or "dc"
+  sector       String    // "multifamily", "office", "industrial", "retail", "hotel", "mixed_use"
+  status       String    // "completed", "under_construction", "pipeline"
+  value        Float?    // in millions USD
+  units        Int?
+  sqft         Float?    // square footage
+  latitude     Float
+  longitude    Float
+  startDate    DateTime?
+  endDate      DateTime?
+  deliveryYear Int?
+  address      String?
+  developer    String?
+  dataSource   String    @default("csv") // "api" or "csv"
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([region])
+  @@index([sector])
+  @@index([status])
+  @@index([deliveryYear])
+  @@index([region, sector])
+}
+
+model CremiIndex {
+  id        String   @id @default(cuid())
+  region    String
+  date      DateTime
+  value     Float
+  delta     Float?
+  createdAt DateTime @default(now())
+
+  @@index([region, date])
+}
+
+model AppSetting {
+  id    String @id @default(cuid())
+  key   String @unique
+  value String
+}

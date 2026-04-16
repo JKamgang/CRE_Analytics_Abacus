@@ -1,0 +1,70 @@
+# Dependencies
+node_modules
+**/node_modules
+**/node_modules/
+**/.pnp
+**/.pnp.js
+
+# Environment / secrets
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+
+# Next.js / build artifacts
+.next/
+**/.next/
+out/
+**/out/
+.build/
+**/.build/
+dist/
+coverage/
+
+# Caches
+.cache/
+**/.cache/
+.turbo/
+**/.turbo/
+.eslintcache
+*.tsbuildinfo
+
+# Logs
+.logs/
+**/.logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Deploy artifacts
+.deploy/
+**/.deploy/
+
+# Database files
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+prisma/*.db
+prisma/*.sqlite
+
+# Local infrastructure / misc
+tmp/
+temp/
+.DS_Store
+*.nfs*
+
+# Yarn modern
+**/.yarn/*
+!**/.yarn/patches
+!**/.yarn/plugins
+!**/.yarn/releases
+!**/.yarn/sdks
+!**/.yarn/versions
+!**/.yarn/cache
+**/.yarn/build-state.yml
+**/.yarn/install-state.gz
